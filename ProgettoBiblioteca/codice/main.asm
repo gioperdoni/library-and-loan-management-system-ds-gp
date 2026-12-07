@@ -1,7 +1,7 @@
-.include "database_libri.asm"
-.include "database_utenti.asm"
-.include "database_prestiti.asm"
-.include "messaggi.asm"
+.include "../database/database_libri.asm"
+.include "../database/database_utenti.asm"
+.include "../database/database_prestiti.asm"
+.include "../database/messaggi.asm"
 
 .text
 .globl main
