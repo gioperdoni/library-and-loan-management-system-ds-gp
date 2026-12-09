@@ -13,7 +13,7 @@
 # 20 = Numero prestiti attuali
 # =====================================================
 
-.eqv MAX_UTENTI 50
+.eqv MAX_UTENTI 1000
 
 nome1: .asciiz "Marco"
 nome2: .asciiz "Luca"
@@ -28,10 +28,12 @@ cognome4: .asciiz "Verdi"
 
 .align 2
 
-# Utenti attualmente presenti
-numUtenti: .word 20
+# =====================================================
+# DATABASE PREDEFINITO
+# 20 UTENTI DA CARICARE CON L'OPZIONE 0
+# =====================================================
 
-utenti:
+utentiPredefiniti:
     # ID, nome, cognome, eta, attivo, prestiti attuali
 
     # --- Bianchi ---
@@ -62,5 +64,26 @@ utenti:
     .word 19, nome4, cognome4, 15, 1, 0
     .word 20, nome5, cognome4, 60, 1, 1
 
+    # =====================================================
+    # DATABASE ATTIVO
+    # Ogni utente occupa 24 byte
+    # 1000 utenti * 24 byte = 24000 byte
+    # =====================================================
+
     # Spazio per i 30 utenti restanti: 30 * 24 = 720 byte
-    .space 720
+    .align 2
+    numUtenti: .word 0
+
+    utenti:
+    .space 24000
+
+    # =====================================================
+    # POOL STRINGHE PER UTENTI INSERITI A RUNTIME
+    # 64 byte per nome e 64 byte per cognome
+    # =====================================================
+
+    poolNomi:
+    .space 64000
+
+    poolCognomi:
+    .space 64000

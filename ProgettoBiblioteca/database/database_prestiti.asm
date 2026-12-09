@@ -14,14 +14,16 @@
 # 20 = Returned flag (1 = restituito, 0 = non restituito)
 # =====================================================
 
-.eqv MAX_PRESTITI 50
+.eqv MAX_PRESTITI 1000 #Capacita massima database
 
 .align 2
 
-# Prestiti attualmente registrati
-numPrestiti: .word 20
+# =====================================================
+# DATABASE PREDEFINITO
+# 20 PRESTITI DA CARICARE CON L'OPZIONE 0
+# =====================================================
 
-prestiti:
+prestitiPredefiniti:
 
     # ID prestito, ID utente, ID libro, giorno prestito, giorno restituzione, restituito
 
@@ -75,5 +77,13 @@ prestiti:
     # --- Ulteriore prestito ---
     .word 20, 2,  19, 215, 229, 1
 
-    # Spazio per i 30 prestiti restanti: 30 * 24 = 720 byte
-    .space 720
+    # =====================================================
+    # DATABASE ATTIVO
+    # Ogni prestito occupa 24 byte
+    # 1000 prestiti * 24 byte = 24000 byte
+    # =====================================================
+
+    .align 2
+    numPrestiti: .word 0
+    prestiti:
+    .space 24000

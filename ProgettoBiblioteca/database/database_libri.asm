@@ -3,7 +3,7 @@
 # =====================================================
 # CAPACITA' MASSIME DEL DATABASE
 # =====================================================
-.eqv MAX_LIBRI    50
+.eqv MAX_LIBRI 1000
 
 # =====================================================
 # DATABASE: LIBRI
@@ -81,10 +81,6 @@ titolo18: .asciiz "Jane Eyre"
 titolo19: .asciiz "Il grande Gatsby"
 titolo20: .asciiz "I miserabili"
 
-.align 2
-
-numLibri: .word 20               # Libri attualmente presenti
-
 # ==========================================
 # DATABASE LIBRI - 20 RECORD
 # Struttura di ogni record:
@@ -94,7 +90,7 @@ numLibri: .word 20               # Libri attualmente presenti
 
 .align 2
 
-libri:
+libriPredefiniti:
 
 # --- FANTASCIENZA ---
 
@@ -131,12 +127,15 @@ libri:
 .word 19, titolo19, autore12, 1925, genere5, 3, 3, 1
 .word 20, titolo20, autore13, 1862, genere5, 6, 6, 1
 
-# Spazio per i 30 libri rimanenti: 30 * 32 = 960 byte
-.space 960
+.align 2
+numLibri: .word 0
+
+libri:
+.space 32000
 
 # Aree di testo per i libri inseriti a runtime: 64 byte per ogni stringa,
 # una "casella" per ciascuno dei 50 libri (50 * 64 = 3200 byte per campo).
 # Il libro di indice i usa la casella i di ciascun campo.
-poolTitoli:     .space 3200
-poolAutori:     .space 3200
-poolCategorie:  .space 3200
+poolTitoli:     .space 64000
+poolAutori:     .space 64000
+poolCategorie:  .space 64000
