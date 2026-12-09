@@ -4,9 +4,17 @@
 # MESSAGGI
 # =====================================================
 
-messaggioMenu:      .asciiz "\n===== GESTIONE BIBLIOTECA =====\n1) Mostra il contenuto del database\n2) Inserisci un nuovo libro\n0) Esci\nScelta: "
-messaggioSceltaNo:  .asciiz "\nScelta non valida.\n"
-messaggioUscita:    .asciiz "\nProgramma terminato.\n"
+messaggioMenu: .asciiz "\n===== GESTIONE BIBLIOTECA =====\n\
+1) Inserisci un nuovo libro\n\
+2) Inserisci un nuovo utente\n\
+3) Stampa tutti i libri\n\
+4) Stampa tutti gli utenti\n\
+5) Cerca un libro tramite ID\n\
+6) Cerca un libro tramite titolo\n\
+Scelta: "
+
+messaggioSceltaNo: .asciiz "\nScelta non valida.\n"
+messaggioUscita:   .asciiz "\nProgramma terminato.\n"
 
 messaggioTitolo:    .asciiz "\nInserisci titolo: "
 messaggioAutore:    .asciiz "Inserisci autore: "
