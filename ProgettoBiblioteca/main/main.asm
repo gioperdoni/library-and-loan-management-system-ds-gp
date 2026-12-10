@@ -10,8 +10,10 @@
 .text
 .globl main
 
-.include "inserimentoLibri.asm"
-.include "stampaLibri.asm"
+.include "../codice/inserimentoLibri.asm"
+.include "../codice/inserimentoUtenti.asm"
+.include "../codice/stampaUtenti.asm"
+.include "../codice/stampaLibri.asm"
 
 
 # =====================================================
@@ -20,9 +22,7 @@
 
 main:
 
-    li $v0, 4 #carica in v0 il valore 4 (che identifica un operazione di sistema: la stampa)
-    la $a0, messaggioMenu #carica in a0 l'indirizzo in memoria di messaggioMenu (non il contenuto)
-    syscall #dice al simulatore di eseguire l'operazione richiesta (v0 l'operazione, a0 dove si trova la stringa da stampare)
+    jal stampaMenu
 
     li $v0, 5 # Legge la scelta dell'utente
     syscall
@@ -34,13 +34,13 @@ main:
     beq $v0, $t0, eseguiInserimentoLibro
 
     li $t0, 2
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, eseguiInserimentoUtente
 
     li $t0, 3
     beq $v0, $t0, eseguiStampaLibri
 
     li $t0, 4
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, eseguiStampaUtenti
 
     li $t0, 5
     beq $v0, $t0, eseguiInserimentoLibro
@@ -96,9 +96,18 @@ eseguiInserimentoLibro:
     jal inserisciLibro
     j main
 
+eseguiInserimentoUtente:
+    jal inserisciUtente
+    j main
+
 eseguiStampaLibri:
     jal stampaTuttiLibri
     j main
+
+eseguiStampaUtenti:
+    jal stampaTuttiUtenti
+    j main
+
 
 eseguiPopolamento:
 
