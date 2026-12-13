@@ -14,7 +14,8 @@ messaggioMenu4: .asciiz "2) Inserisci un nuovo utente\n"
 messaggioMenu5: .asciiz "3) Stampa tutti i libri\n"
 messaggioMenu6: .asciiz "4) Stampa tutti gli utenti\n"
 messaggioMenu7: .asciiz "5) Cerca un libro\n"
-messaggioMenu8: .asciiz "Scelta: "
+messaggioMenu8: .asciiz "6) Cerca libri per titolo\n"
+messaggioMenu9: .asciiz "Scelta: "
 
 messaggioSceltaNo: .asciiz "\nScelta non valida.\n"
 messaggioUscita:   .asciiz "\nProgramma terminato.\n"
@@ -101,6 +102,10 @@ stampaMenu:
 
     li $v0, 4
     la $a0, messaggioMenu8
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenu9
     syscall
 
     jr $ra

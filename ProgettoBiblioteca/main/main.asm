@@ -1,3 +1,6 @@
+.text
+    j main
+    
 .data
 .include "../database/database_libri.asm"
 .include "../database/database_utenti.asm"
@@ -7,24 +10,22 @@
 .include "../database/popolamento_utenti.asm"
 .include "../database/popolamento_prestiti.asm"
 
-.text
 .globl main
 
 .include "../codice/inserimentoLibri.asm"
 .include "../codice/inserimentoUtenti.asm"
 .include "../codice/stampaUtenti.asm"
 .include "../codice/stampaLibri.asm"
+.include "../codice/ricercaLibro.asm"
+.include "../codice/ricercaTitolo.asm"
 
 
-# =====================================================
-# MENU PRINCIPALE
-# =====================================================
-
+# Menu principale
 main:
 
     jal stampaMenu
 
-    li $v0, 5 # Legge la scelta dell'utente
+    li $v0, 5 # Lettura della scelta dell'utente
     syscall
 
     li $t0, 0
@@ -43,10 +44,10 @@ main:
     beq $v0, $t0, eseguiStampaUtenti
 
     li $t0, 5
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, eseguiRicercaLibro
 
     li $t0, 6
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, eseguiRicercaTitolo
 
     li $t0, 7
     beq $v0, $t0, eseguiInserimentoLibro
@@ -108,6 +109,13 @@ eseguiStampaUtenti:
     jal stampaTuttiUtenti
     j main
 
+eseguiRicercaLibro:
+    jal cercaLibroPerID
+    j main
+
+eseguiRicercaTitolo:
+    jal cercaLibriPerTitolo
+    j main
 
 eseguiPopolamento:
 
