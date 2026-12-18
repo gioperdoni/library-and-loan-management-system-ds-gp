@@ -19,6 +19,8 @@
 .include "../codice/stampaLibri.asm"
 .include "../codice/ricercaLibro.asm"
 .include "../codice/ricercaTitolo.asm"
+.include "../codice/prestitoLibro.asm"
+.include "../codice/restituisciLibri.asm"
 
 
 # Menu principale
@@ -51,43 +53,43 @@ main:
     beq $v0, $t0, eseguiRicercaTitolo
 
     li $t0, 7
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 8
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 9
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, eseguiPrestitoLibro
 
     li $t0, 10
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, eseguiRestituzioneLibro
 
     li $t0, 11
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 12
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 13
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 14
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 15
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 16
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 17
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 18
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $t0, 19
-    beq $v0, $t0, eseguiInserimentoLibro
+    beq $v0, $t0, esegui
 
     li $v0, 4
     la $a0, messaggioSceltaNo
@@ -116,6 +118,17 @@ eseguiRicercaLibro:
 
 eseguiRicercaTitolo:
     jal cercaLibriPerTitolo
+    j main
+
+eseguiPrestitoLibro:
+    jal PrestitoLibro
+    j main
+
+eseguiRestituzioneLibro:
+    jal restituisciLibro
+    j main
+
+esegui:
     j main
 
 eseguiPopolamento:
