@@ -41,7 +41,7 @@ inserisciLibro:
     la $t7, poolAutori
     add $t7, $t7, $t5
 
-    la $t8, poolCategorie
+    la $t8, poolGenere
     add $t8, $t8, $t5
 
     # -----------------------------------------

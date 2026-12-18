@@ -1,8 +1,6 @@
 .data
 
-# =====================================================
 # CAPACITA' MASSIME DEL DATABASE
-# =====================================================
 .eqv MAX_LIBRI 1000
 
 # =====================================================
@@ -20,76 +18,85 @@
 # 28 = Active flag (1 = attivo, 0 = eliminato)
 # =====================================================
 
-# ==========================================
+.align 2
+numLibri: .word 0 #Variabile contatrice di libri
+
+libri: #Riservo spazio di memoria che sara utilizzato dopo come Database
+.space 32000
+
+.align 2 #Indica da dove cominciare a scrivere nel pool
+offsetGenere: .word 52
+offsetAutori: .word 200
+offsetTitoli: .word 427
+
 # GENERI
-# ==========================================
+.align 2
+poolGenere:
 
-genere1: .asciiz "Fantascienza"
-genere2: .asciiz "Fantasy"
-genere3: .asciiz "Giallo"
-genere4: .asciiz "Romanzo storico"
-genere5: .asciiz "Romanzo"
+    genere1: .asciiz "Fantascienza"
+    genere2: .asciiz "Fantasy"
+    genere3: .asciiz "Giallo"
+    genere4: .asciiz "Romanzo storico"
+    genere5: .asciiz "Romanzo"
+
+    .space 64000
 
 
-# ==========================================
 # AUTORI
-# ==========================================
+.align 2
+poolAutori:
 
-autore1: .asciiz "Jules Verne"
-autore2: .asciiz "H. G. Wells"
-autore3: .asciiz "J. R. R. Tolkien"
-autore4: .asciiz "C. S. Lewis"
-autore5: .asciiz "Agatha Christie"
+    autore1: .asciiz "Jules Verne"
+    autore2: .asciiz "H. G. Wells"
+    autore3: .asciiz "J. R. R. Tolkien"
+    autore4: .asciiz "C. S. Lewis"
+    autore5: .asciiz "Agatha Christie"
 
-autore6: .asciiz "Arthur Conan Doyle"
-autore7: .asciiz "Alexandre Dumas"
-autore8: .asciiz "Walter Scott"
-autore9: .asciiz "James Fenimore Cooper"
-autore10: .asciiz "Jane Austen"
+    autore6: .asciiz "Arthur Conan Doyle"
+    autore7: .asciiz "Alexandre Dumas"
+    autore8: .asciiz "Walter Scott"
+    autore9: .asciiz "James Fenimore Cooper"
+    autore10: .asciiz "Jane Austen"
 
-autore11: .asciiz "Charlotte Bronte"
-autore12: .asciiz "F. Scott Fitzgerald"
-autore13: .asciiz "Victor Hugo"
+    autore11: .asciiz "Charlotte Bronte"
+    autore12: .asciiz "F. Scott Fitzgerald"
+    autore13: .asciiz "Victor Hugo"
 
+    .space 64000
 
-# ==========================================
 # TITOLI
-# ==========================================
+.align 2
+poolTitoli:
 
-titolo1:  .asciiz "Ventimila leghe sotto i mari"
-titolo2:  .asciiz "Viaggio al centro della Terra"
-titolo3:  .asciiz "Dalla Terra alla Luna"
-titolo4:  .asciiz "La macchina del tempo"
+    titolo1:  .asciiz "Ventimila leghe sotto i mari"
+    titolo2:  .asciiz "Viaggio al centro della Terra"
+    titolo3:  .asciiz "Dalla Terra alla Luna"
+    titolo4:  .asciiz "La macchina del tempo"
 
-titolo5:  .asciiz "Lo Hobbit"
-titolo6:  .asciiz "La compagnia dell'anello"
-titolo7:  .asciiz "Le due torri"
-titolo8:  .asciiz "Il leone, la strega e l'armadio"
+    titolo5:  .asciiz "Lo Hobbit"
+    titolo6:  .asciiz "La compagnia dell'anello"
+    titolo7:  .asciiz "Le due torri"
+    titolo8:  .asciiz "Il leone, la strega e l'armadio"
 
-titolo9:  .asciiz "Assassinio sull'Orient Express"
-titolo10: .asciiz "Assassinio sul Nilo"
-titolo11: .asciiz "Il mastino dei Baskerville"
-titolo12: .asciiz "L'assassinio di Roger Ackroyd"
+    titolo9:  .asciiz "Assassinio sull'Orient Express"
+    titolo10: .asciiz "Assassinio sul Nilo"
+    titolo11: .asciiz "Il mastino dei Baskerville"
+    titolo12: .asciiz "L'assassinio di Roger Ackroyd"
 
-titolo13: .asciiz "I tre moschettieri"
-titolo14: .asciiz "Il conte di Montecristo"
-titolo15: .asciiz "Ivanhoe"
-titolo16: .asciiz "L'ultimo dei Mohicani"
+    titolo13: .asciiz "I tre moschettieri"
+    titolo14: .asciiz "Il conte di Montecristo"
+    titolo15: .asciiz "Ivanhoe"
+    titolo16: .asciiz "L'ultimo dei Mohicani"
 
-titolo17: .asciiz "Orgoglio e pregiudizio"
-titolo18: .asciiz "Jane Eyre"
-titolo19: .asciiz "Il grande Gatsby"
-titolo20: .asciiz "I miserabili"
+    titolo17: .asciiz "Orgoglio e pregiudizio"
+    titolo18: .asciiz "Jane Eyre"
+    titolo19: .asciiz "Il grande Gatsby"
+    titolo20: .asciiz "I miserabili"
 
-# ==========================================
-# DATABASE LIBRI - 20 RECORD
-# Struttura di ogni record:
-# ID, titolo, autore, anno, genere,
-# copie totali, copie disponibili, attivo
-# ==========================================
+    .space 64000
+
 
 .align 2
-
 libriPredefiniti:
 
 # --- FANTASCIENZA ---
@@ -126,16 +133,3 @@ libriPredefiniti:
 .word 18, titolo18, autore11, 1847, genere5, 5, 5, 1
 .word 19, titolo19, autore12, 1925, genere5, 3, 3, 1
 .word 20, titolo20, autore13, 1862, genere5, 6, 6, 1
-
-.align 2
-numLibri: .word 0
-
-libri:
-.space 32000
-
-# Aree di testo per i libri inseriti a runtime: 64 byte per ogni stringa,
-# una "casella" per ciascuno dei 50 libri (50 * 64 = 3200 byte per campo).
-# Il libro di indice i usa la casella i di ciascun campo.
-poolTitoli:     .space 64000
-poolAutori:     .space 64000
-poolCategorie:  .space 64000

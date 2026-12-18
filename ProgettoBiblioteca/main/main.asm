@@ -12,6 +12,7 @@
 
 .globl main
 
+#.include "../codice/MandatoryFeature1.asm"
 .include "../codice/inserimentoLibri.asm"
 .include "../codice/inserimentoUtenti.asm"
 .include "../codice/stampaUtenti.asm"

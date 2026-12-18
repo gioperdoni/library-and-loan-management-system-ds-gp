@@ -20,6 +20,8 @@ messaggioMenu9: .asciiz "Scelta: "
 messaggioSceltaNo: .asciiz "\nScelta non valida.\n"
 messaggioUscita:   .asciiz "\nProgramma terminato.\n"
 
+#MF 1 - inserimento Libri
+messaggioInserimentoLibro: .asciiz "\n===== INSERIMENTO NUOVO LIBRO =====\n"
 messaggioTitolo:    .asciiz "\nInserisci titolo: "
 messaggioAutore:    .asciiz "Inserisci autore: "
 messaggioAnno:      .asciiz "Inserisci anno di pubblicazione: "
