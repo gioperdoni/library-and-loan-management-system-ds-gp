@@ -21,6 +21,8 @@
 .include "../codice/ricercaTitolo.asm"
 .include "../codice/prestitoLibro.asm"
 .include "../codice/restituisciLibri.asm"
+.include "../codice/libriPiuPrestati.asm"
+.include "../codice/utentiPiuPrestiti.asm"
 
 
 # Menu principale
@@ -74,10 +76,10 @@ main:
     beq $v0, $t0, esegui
 
     li $t0, 14
-    beq $v0, $t0, esegui
+    beq $v0, $t0, eseguiLibriPiuPrestati
 
     li $t0, 15
-    beq $v0, $t0, esegui
+    beq $v0, $t0, eseguiUtentiPiuPrestiti
 
     li $t0, 16
     beq $v0, $t0, esegui
@@ -126,6 +128,14 @@ eseguiPrestitoLibro:
 
 eseguiRestituzioneLibro:
     jal restituisciLibro
+    j main
+
+eseguiLibriPiuPrestati:
+    jal stampaLibriPiuPrestati
+    j main
+
+eseguiUtentiPiuPrestiti:
+    jal stampaUtentiPiuPrestiti
     j main
 
 esegui:
