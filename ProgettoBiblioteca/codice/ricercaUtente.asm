@@ -49,22 +49,22 @@ richiediIDUtente:
     la $t1, utenti           # Primo record
     li $t2, 0                # Indice = 0
 
-cicloRicercaUtente:
+cicloCercaUtenteID:
     # Se abbiamo controllato tutti gli utenti, non c'e'
-    beq $t2, $t0, utenteNonTrovato
+    beq $t2, $t0, utenteIDNonTrovato
 
     # Confronta l'ID del record (offset 0) con quello cercato
     lw $t4, 0($t1)
-    beq $t4, $t3, utenteTrovato
+    beq $t4, $t3, utenteIDTrovato
 
     # Passa al prossimo record (24 byte)
     addi $t1, $t1, 24
     addi $t2, $t2, 1
 
-    j cicloRicercaUtente
+    j cicloCercaUtenteID
 
 # Utente trovato
-utenteTrovato:
+utenteIDTrovato:
     # Controlla se l'utente e' attivo (offset 16)
     lw $t4, 16($t1)
     beqz $t4, utenteEliminato
@@ -87,7 +87,7 @@ idUtenteNonValido:
 
     j richiediIDUtente
 
-utenteNonTrovato:
+utenteIDNonTrovato:
     li $v0, 4
     la $a0, messaggioUtenteNonTrovato
     syscall
