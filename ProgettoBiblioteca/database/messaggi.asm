@@ -15,6 +15,12 @@ messaggioMenu5: .asciiz "3) Stampa tutti i libri\n"
 messaggioMenu6: .asciiz "4) Stampa tutti gli utenti\n"
 messaggioMenu7: .asciiz "5) Cerca un libro\n"
 messaggioMenu8: .asciiz "6) Cerca libri per titolo\n"
+messaggioMenuOpz7: .asciiz "7) Cerca libri per autore\n"
+messaggioMenuOpz8: .asciiz "8) Cerca un utente per ID\n"
+messaggioMenuOpz11: .asciiz "11) Stampa tutti i prestiti attivi\n"
+messaggioMenuOpz12: .asciiz "12) Stampa i prestiti scaduti\n"
+messaggioMenuOpz13: .asciiz "13) Stampa i libri in prestito a un utente\n"
+messaggioMenuOpz17: .asciiz "17) Elimina un libro\n"
 messaggioMenu9: .asciiz "Scelta: "
 
 messaggioSceltaNo: .asciiz "\nScelta non valida.\n"
@@ -102,6 +108,30 @@ stampaMenu:
 
     li $v0, 4
     la $a0, messaggioMenu8
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenuOpz7
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenuOpz8
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenuOpz11
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenuOpz12
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenuOpz13
+    syscall
+
+    li $v0, 4
+    la $a0, messaggioMenuOpz17
     syscall
 
     li $v0, 4

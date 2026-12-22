@@ -1,9 +1,5 @@
 .text
-
-# =====================================================
-# STAMPA TUTTI I LIBRI ATTIVI
-# =====================================================
-
+# Stampa tutti i libri attivi
 stampaTuttiLibri:
 
     # Stampa il titolo della sezione
@@ -33,9 +29,7 @@ cicloStampaLibri:
     lw $t3, 28($t1)
     beqz $t3, prossimoLibro
 
-    # -------------------------
-    # STAMPA ID
-    # -------------------------
+    # Stampa ID
     li $v0, 4
     la $a0, labelID
     syscall
@@ -44,9 +38,7 @@ cicloStampaLibri:
     li $v0, 1
     syscall
 
-    # -------------------------
-    # STAMPA TITOLO
-    # -------------------------
+    # Stampa titolo
     li $v0, 4
     la $a0, labelTitolo
     syscall
@@ -55,9 +47,7 @@ cicloStampaLibri:
     li $v0, 4
     syscall
 
-    # -------------------------
-    # STAMPA AUTORE
-    # -------------------------
+    # Stampa autore
     li $v0, 4
     la $a0, labelAutore
     syscall
@@ -66,9 +56,7 @@ cicloStampaLibri:
     li $v0, 4
     syscall
 
-    # -------------------------
-    # STAMPA ANNO
-    # -------------------------
+    # Stampa anno
     li $v0, 4
     la $a0, labelAnno
     syscall
@@ -77,9 +65,7 @@ cicloStampaLibri:
     li $v0, 1
     syscall
 
-    # -------------------------
-    # STAMPA CATEGORIA
-    # -------------------------
+    # Stampa categoria
     li $v0, 4
     la $a0, labelCategoria
     syscall
@@ -88,9 +74,7 @@ cicloStampaLibri:
     li $v0, 4
     syscall
 
-    # -------------------------
-    # STAMPA COPIE TOTALI
-    # -------------------------
+    # Stampa copie totali
     li $v0, 4
     la $a0, labelTotali
     syscall
@@ -99,9 +83,7 @@ cicloStampaLibri:
     li $v0, 1
     syscall
 
-    # -------------------------
-    # STAMPA COPIE DISPONIBILI
-    # -------------------------
+    # Stampa copie disponibili
     li $v0, 4
     la $a0, labelDisponibili
     syscall
@@ -110,9 +92,7 @@ cicloStampaLibri:
     li $v0, 1
     syscall
 
-    # -------------------------
-    # STAMPA STATO ATTIVO
-    # -------------------------
+    # Stampa stato attivo
     li $v0, 4
     la $a0, labelAttivo
     syscall
@@ -128,7 +108,6 @@ cicloStampaLibri:
 
 
 prossimoLibro:
-
     # Passa al record successivo (32 byte)
     addi $t1, $t1, 32
 
@@ -139,7 +118,6 @@ prossimoLibro:
 
 
 nessunLibro:
-
     li $v0, 4
     la $a0, messaggioNessunLibro
     syscall
@@ -148,5 +126,4 @@ nessunLibro:
 
 
 fineStampaLibri:
-
     jr $ra
