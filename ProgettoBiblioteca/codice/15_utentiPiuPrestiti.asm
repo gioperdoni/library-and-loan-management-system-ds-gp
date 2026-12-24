@@ -108,7 +108,7 @@ cicloStampaUtentiPiuPrestiti:
 
     # ID
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
     lw $a0, 0($t0)
     li $v0, 1
@@ -116,7 +116,7 @@ cicloStampaUtentiPiuPrestiti:
 
     # Nome
     li $v0, 4
-    la $a0, labelNome
+    la $a0, msglblNome
     syscall
     lw $a0, 4($t0)
     li $v0, 4
@@ -124,7 +124,7 @@ cicloStampaUtentiPiuPrestiti:
 
     # Cognome
     li $v0, 4
-    la $a0, labelCognome
+    la $a0, msglblCognome
     syscall
     lw $a0, 8($t0)
     li $v0, 4

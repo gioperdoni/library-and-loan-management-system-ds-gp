@@ -113,7 +113,7 @@ cicloStampaLibriPiuPrestati:
 
     # ID
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
     lw $a0, 0($t0)
     li $v0, 1
@@ -121,7 +121,7 @@ cicloStampaLibriPiuPrestati:
 
     # Titolo
     li $v0, 4
-    la $a0, labelTitolo
+    la $a0, msglblTitolo
     syscall
     lw $a0, 4($t0)
     li $v0, 4
@@ -129,7 +129,7 @@ cicloStampaLibriPiuPrestati:
 
     # Autore
     li $v0, 4
-    la $a0, labelAutore
+    la $a0, msglblAutore
     syscall
     lw $a0, 8($t0)
     li $v0, 4
@@ -161,7 +161,7 @@ fineScansioneLivello:
 libriPiuPrestatiDbVuoto:
 
     li $v0, 4
-    la $a0, messaggioNessunLibro
+    la $a0, msgNessunLibro
     syscall
     jr $ra
 

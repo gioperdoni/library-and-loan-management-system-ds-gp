@@ -133,7 +133,7 @@ nessunLibroConTitolo:
 
 ricercaTitoloDatabaseVuoto:
     li $v0, 4
-    la $a0, messaggioNessunLibro
+    la $a0, msgNessunLibro
     syscall
 
 # Fine procedura e ritorno

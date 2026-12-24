@@ -1,129 +1,111 @@
+# STAMPA TUTTI I LIBRI ATTIVI - metodo 3
 .text
-# Stampa tutti i libri attivi
 stampaTuttiLibri:
 
-    # Stampa il titolo della sezione
-    li $v0, 4
-    la $a0, titoloLibri
+    li $v0, 4 # Stampa il titolo della sezione
+    la $a0, msgTitoloLibri
     syscall
-
-    # Carica il numero di libri presenti
-    lw $t0, numLibri
-
-    # Se il database è vuoto, termina
-    beqz $t0, nessunLibro
-
-    # Indirizzo iniziale dell'array
-    la $t1, libri
-
-    # Indice del ciclo
-    li $t2, 0
-
+    
+    # 1) Caricamento dati
+    lw $t0, numLibri # Carica il numero di libri totali presenti
+    beqz $t0, nessunLibro # Se il database è vuoto, termina
+    la $t1, libri # t1 -> Indirizzo iniziale dell'array
+    li $t2, 0 # t2 -> Indice del ciclo
 
 cicloStampaLibri:
 
-    # Controlla se abbiamo raggiunto la fine
-    beq $t2, $t0, fineStampaLibri
-
-    # Controlla se il libro è attivo (offset 28)
-    lw $t3, 28($t1)
+    beq $t2, $t0, fineStampaLibri # Controlla se abbiamo raggiunto la fine
+    lw $t3, 28($t1) # Controlla se il libro è attivo
     beqz $t3, prossimoLibro
 
-    # Stampa ID
+    # 1) Stampa ID
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
-
     lw $a0, 0($t1)
     li $v0, 1
     syscall
 
-    # Stampa titolo
+    # 2) Stampa titolo
     li $v0, 4
-    la $a0, labelTitolo
+    la $a0, msglblTitolo
     syscall
 
     lw $a0, 4($t1)
     li $v0, 4
     syscall
 
-    # Stampa autore
+    # 3) Stampa autore
     li $v0, 4
-    la $a0, labelAutore
+    la $a0, msglblAutore
     syscall
 
     lw $a0, 8($t1)
     li $v0, 4
     syscall
 
-    # Stampa anno
+    # 4) Stampa anno
     li $v0, 4
-    la $a0, labelAnno
+    la $a0, msglblAnno
     syscall
 
     lw $a0, 12($t1)
     li $v0, 1
     syscall
 
-    # Stampa categoria
+    # 5) Stampa categoria
     li $v0, 4
-    la $a0, labelCategoria
+    la $a0, msglblCategoria
     syscall
 
     lw $a0, 16($t1)
     li $v0, 4
     syscall
 
-    # Stampa copie totali
+    # 6) Stampa copie totali
     li $v0, 4
-    la $a0, labelTotali
+    la $a0, msglblTotali
     syscall
 
     lw $a0, 20($t1)
     li $v0, 1
     syscall
 
-    # Stampa copie disponibili
+    # 7) Stampa copie disponibili
     li $v0, 4
-    la $a0, labelDisponibili
+    la $a0, msglblDisponibili
     syscall
 
     lw $a0, 24($t1)
     li $v0, 1
     syscall
 
-    # Stampa stato attivo
+    # 8) Stampa stato attivo
     li $v0, 4
-    la $a0, labelAttivo
+    la $a0, msglblAttivo
     syscall
 
     lw $a0, 28($t1)
     li $v0, 1
     syscall
 
-    # Vai a capo
+    # 9) Vai a capo
     li $v0, 4
     la $a0, nuovaRiga
     syscall
 
-
 prossimoLibro:
-    # Passa al record successivo (32 byte)
-    addi $t1, $t1, 32
-
-    # Incrementa l'indice
-    addi $t2, $t2, 1
+    addi $t1, $t1, 32 # Passa al record successivo (32 byte)
+    addi $t2, $t2, 1 # Incrementa l'indice
 
     j cicloStampaLibri
 
-
 nessunLibro:
     li $v0, 4
-    la $a0, messaggioNessunLibro
+    la $a0, msgNessunLibro
     syscall
 
     jr $ra
-
 
 fineStampaLibri:
     jr $ra

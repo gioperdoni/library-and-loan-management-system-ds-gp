@@ -179,7 +179,7 @@ eliminaDatabaseVuoto:
     syscall
 
     li $v0, 4
-    la $a0, messaggioNessunLibro
+    la $a0, msgNessunLibro
     syscall
 
 # Fine procedura: ripristino dei registri e ritorno

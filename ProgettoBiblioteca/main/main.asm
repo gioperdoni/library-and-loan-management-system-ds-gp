@@ -12,24 +12,23 @@
 
 .globl main
 
-#.include "../codice/MandatoryFeature1.asm"
 .include "../codice/01_inserimentoLibri.asm"
 .include "../codice/02_inserimentoUtenti.asm"
 .include "../codice/03_stampaLibri.asm"
 .include "../codice/04_stampaUtenti.asm"
 .include "../codice/05_ricercaLibro.asm"
 .include "../codice/06_ricercaTitolo.asm"
-.include "../codice/ricercaAutore.asm"
-.include "../codice/ricercaUtente.asm"
+.include "../codice/07_ricercaAutore.asm"
+.include "../codice/08_ricercaUtente.asm"
 .include "../codice/09_prestitoLibro.asm"
 .include "../codice/10_restituisciLibri.asm"
-.include "../codice/stampaPrestiti.asm"
-.include "../codice/prestitiScaduti.asm"
-.include "../codice/libriUtente.asm"
+.include "../codice/11_stampaPrestiti.asm"
+.include "../codice/12_prestitiScaduti.asm"
+.include "../codice/13_libriUtente.asm"
 .include "../codice/14_libriPiuPrestati.asm"
 .include "../codice/15_utentiPiuPrestiti.asm"
 .include "../codice/16_statisticheGeneri.asm"
-.include "../codice/eliminaLibro.asm"
+.include "../codice/17_eliminaLibro.asm"
 .include "../codice/18_cancellaUtente.asm"
 .include "../codice/19_libriUtenteRicorsivo.asm"
 .include "../codice/ricercaRecord.asm"
@@ -104,7 +103,7 @@ main:
     beq $v0, $t0, eseguiLibriUtenteRicorsivo
 
     li $v0, 4
-    la $a0, messaggioSceltaNo
+    la $a0, msgSceltaNo
     syscall
     j main
 
@@ -206,14 +205,14 @@ eseguiPopolamento:
 databaseGiaPopolato:
 
     li $v0, 4
-    la $a0, messaggioDatabaseGiaPopolato
+    la $a0, msgDatabaseGiaPopolato
     syscall
 
     j main
 
 esci:
     li $v0, 4
-    la $a0, messaggioUscita
+    la $a0, msgUscita
     syscall
 
     li $v0, 10

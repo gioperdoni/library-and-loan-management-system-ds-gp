@@ -10,7 +10,7 @@ stampaTuttiUtenti:
     # Stampa intestazione
 
     li $v0, 4
-    la $a0, titoloUtenti
+    la $a0, msglblTitoloUtenti
     syscall
 
     # Controlla se il database e' vuoto
@@ -41,7 +41,7 @@ cicloStampaUtenti:
     # ---------------------------------------------
 
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
 
     lw $a0, 0($t1)
@@ -53,7 +53,7 @@ cicloStampaUtenti:
     # ---------------------------------------------
 
     li $v0, 4
-    la $a0, labelNome
+    la $a0, msglblNome
     syscall
 
     lw $a0, 4($t1)
@@ -65,7 +65,7 @@ cicloStampaUtenti:
     # ---------------------------------------------
 
     li $v0, 4
-    la $a0, labelCognome
+    la $a0, msglblCognome
     syscall
 
     lw $a0, 8($t1)
@@ -77,7 +77,7 @@ cicloStampaUtenti:
     # ---------------------------------------------
 
     li $v0, 4
-    la $a0, labelEta
+    la $a0, msglblEta
     syscall
 
     lw $a0, 12($t1)
@@ -89,7 +89,7 @@ cicloStampaUtenti:
     # ---------------------------------------------
 
     li $v0, 4
-    la $a0, labelPrestitiAttuali
+    la $a0, msglblPrestitiAttuali
     syscall
 
     lw $a0, 20($t1)

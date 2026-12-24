@@ -134,7 +134,7 @@ stampaRecordUtente:
 
     # Stampa ID (offset 0)
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
 
     lw $a0, 0($t5)
@@ -143,7 +143,7 @@ stampaRecordUtente:
 
     # Stampa nome (offset 4, indirizzo della stringa)
     li $v0, 4
-    la $a0, labelNome
+    la $a0, msglblNome
     syscall
 
     lw $a0, 4($t5)
@@ -152,7 +152,7 @@ stampaRecordUtente:
 
     # Stampa cognome (offset 8, indirizzo della stringa)
     li $v0, 4
-    la $a0, labelCognome
+    la $a0, msglblCognome
     syscall
 
     lw $a0, 8($t5)
@@ -161,7 +161,7 @@ stampaRecordUtente:
 
     # Stampa eta' (offset 12)
     li $v0, 4
-    la $a0, labelEta
+    la $a0, msglblEta
     syscall
 
     lw $a0, 12($t5)
@@ -170,7 +170,7 @@ stampaRecordUtente:
 
     # Stampa prestiti attuali (offset 20)
     li $v0, 4
-    la $a0, labelPrestitiAttuali
+    la $a0, msglblPrestitiAttuali
     syscall
 
     lw $a0, 20($t5)

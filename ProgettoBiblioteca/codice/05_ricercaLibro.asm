@@ -114,7 +114,7 @@ libroEliminato:
 
 ricercaDatabaseVuoto:
     li $v0, 4
-    la $a0, messaggioNessunLibro
+    la $a0, msgNessunLibro
     syscall
 
 # Ripristino $ra e ritorno
@@ -137,7 +137,7 @@ stampaRecordLibro:
     
     # Stampa ID
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
 
     lw $a0, 0($t5)
@@ -146,7 +146,7 @@ stampaRecordLibro:
 
     # Stampa titolo
     li $v0, 4
-    la $a0, labelTitolo
+    la $a0, msglblTitolo
     syscall
 
     lw $a0, 4($t5)
@@ -155,7 +155,7 @@ stampaRecordLibro:
 
     # Stampa autore
     li $v0, 4
-    la $a0, labelAutore
+    la $a0, msglblAutore
     syscall
 
     lw $a0, 8($t5)
@@ -164,7 +164,7 @@ stampaRecordLibro:
 
     # Stampa anno
     li $v0, 4
-    la $a0, labelAnno
+    la $a0, msglblAnno
     syscall
 
     lw $a0, 12($t5)
@@ -173,7 +173,7 @@ stampaRecordLibro:
 
     # Stampa categoria
     li $v0, 4
-    la $a0, labelCategoria
+    la $a0, msglblCategoria
     syscall
 
     lw $a0, 16($t5)
@@ -182,7 +182,7 @@ stampaRecordLibro:
 
     # Stampa copie totali
     li $v0, 4
-    la $a0, labelTotali
+    la $a0, msglblTotali
     syscall
 
     lw $a0, 20($t5)
@@ -191,7 +191,7 @@ stampaRecordLibro:
 
     # Stampa copie disponibili
     li $v0, 4
-    la $a0, labelDisponibili
+    la $a0, msglblDisponibili
     syscall
 
     lw $a0, 24($t5)

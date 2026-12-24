@@ -126,7 +126,7 @@ stampaRecordPrestito:
 
     # Stampa ID prestito (offset 0)
     li $v0, 4
-    la $a0, labelID
+    la $a0, msglblID
     syscall
 
     lw $a0, 0($t5)
